@@ -725,9 +725,8 @@
     }
     $('rsErr').textContent = '';
 
-    const guests = $('rsGuests').value;
     const text = attending
-      ? `¡Hola ${cfg.nombreCorto}! 🎓 Soy ${name} (${guests}). Confirmo con mucha alegría mi asistencia a tu Acto de Graduación el ${cfg.diaSemana.toLowerCase()} ${cfg.diaNumero} de ${cfg.mesTexto.toLowerCase()} a las ${cfg.horaTexto} hrs. en la ${cfg.evento.lugar}. ¡Muchas felicidades!`
+      ? `¡Hola ${cfg.nombreCorto}! 🎓 Soy ${name}. Confirmo con mucha alegría mi asistencia a tu Acto de Graduación el ${cfg.diaSemana.toLowerCase()} ${cfg.diaNumero} de ${cfg.mesTexto.toLowerCase()} a las ${cfg.horaTexto} hrs. en la ${cfg.evento.lugar}. ¡Muchas felicidades!`
       : `Hola ${cfg.nombreCorto}, soy ${name}. Muchas gracias por invitarme a tu Acto de Graduación 🎓, lamentablemente no podré asistir. ¡Te deseo el mayor de los éxitos en esta nueva etapa!`;
 
     window.open(
