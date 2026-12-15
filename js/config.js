@@ -104,6 +104,7 @@ window.GRADUACION_CONFIG = {
     dedicatoria: 'Un detalle especial de su hermano Samir 🎓🤍',
     texto: '✨ ¿Te gustó esta invitación? Cotiza aquí',
     whatsappNumero: '59178063455',
+    urlPublica: 'https://four-one-2005.github.io/graduacion-mareni/',
     mensaje: '¡Hola! ✨ Me gustó esta invitación digital de graduación y quisiera cotizar una para mi evento:',
   },
 };

@@ -1,2 +1,16 @@
+# Permitir bots de vista previa para WhatsApp y redes sociales
+User-agent: WhatsApp
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+# Bloquear indexación en buscadores
 User-agent: *
 Disallow: /

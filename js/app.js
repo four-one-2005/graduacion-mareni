@@ -94,7 +94,7 @@
     }
     footerLink.textContent = cfg.footer.texto;
     const isWeb = /^https?:$/i.test(window.location.protocol);
-    const liveUrl = isWeb ? `${window.location.origin}${window.location.pathname}` : '';
+    const liveUrl = isWeb ? `${window.location.origin}${window.location.pathname}` : (cfg.footer.urlPublica || '');
     const quoteMsg = liveUrl ? `${cfg.footer.mensaje} ${liveUrl}` : cfg.footer.mensaje;
     footerLink.href = `https://wa.me/${cfg.footer.whatsappNumero}?text=${encodeURIComponent(quoteMsg)}`;
   }
