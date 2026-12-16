@@ -1,2 +1,5 @@
 .DS_Store
 Thumbs.db
+
+# Fotos originales sin optimizar (se usan img/recuerdo-*.jpg)
+img/1787157*.jpg

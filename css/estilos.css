@@ -199,9 +199,9 @@ a {
 .cover-stage {
   position: relative;
   z-index: 4;
-  max-width: 440px;
+  max-width: 520px;
   width: 100%;
-  padding: 24px 20px;
+  padding: 24px 16px;
 }
 
 .cover-promo {
@@ -234,10 +234,13 @@ a {
 }
 
 .cover-name {
+  display: inline-block;
+  max-width: 100%;
   font-family: 'Great Vibes', Georgia, serif;
-  font-size: clamp(48px, 12vw, 72px);
+  font-size: clamp(34px, 9.6vw, 72px);
   font-weight: 400;
-  line-height: 1.12;
+  line-height: 1.24;
+  padding: 0.08em 0.24em;
   background: linear-gradient(120deg, #fff5d1 0%, #f4cf75 35%, #ffffff 52%, #e0ab43 75%, #fff5d1 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
@@ -245,7 +248,7 @@ a {
   color: transparent;
   filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.65));
   animation: foilFlow 5.5s linear infinite;
-  margin: 6px 0 10px;
+  margin: 4px 0 8px;
 }
 
 @keyframes foilFlow {
@@ -364,7 +367,7 @@ a {
   padding: 28px 6% 42px;
   text-align: center;
   background:
-    radial-gradient(circle at 50% 45%, rgba(255, 252, 242, 0.52), transparent 64%),
+    radial-gradient(circle at 50% 45%, rgba(255, 252, 242, 0.16), transparent 62%),
     url('../img/fondo-hero.jpg') center / cover no-repeat;
 }
 
@@ -419,9 +422,9 @@ a {
 
 .portrait-backlight {
   position: absolute;
-  inset: 6% 10% 8%;
+  inset: 14% 16% 12%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.92), rgba(247, 223, 153, 0.28) 54%, transparent 74%);
+  background: radial-gradient(circle, rgba(255, 252, 244, 0.24), rgba(247, 223, 153, 0.08) 52%, transparent 74%);
   pointer-events: none;
 }
 
@@ -469,6 +472,55 @@ a {
   backdrop-filter: blur(8px);
 }
 
+/* Borde dorado luminoso que recorre el rectángulo */
+@property --trace-ang {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.hero-caption::before,
+.hero-caption::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--trace-ang),
+    transparent 0deg,
+    rgba(220, 176, 78, 0.18) 30deg,
+    #b38126 70deg,
+    #f7df99 100deg,
+    #fffaf0 110deg,
+    #dcb04e 125deg,
+    transparent 165deg,
+    transparent 180deg,
+    rgba(19, 104, 76, 0.2) 210deg,
+    #13684c 250deg,
+    #1f8e69 280deg,
+    #dcb04e 300deg,
+    transparent 345deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: traceBorder 6s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Copia difuminada para dar resplandor suave a la luz que recorre */
+.hero-caption::after {
+  padding: 3px;
+  filter: blur(6px);
+  opacity: 0.55;
+}
+
+@keyframes traceBorder {
+  to { --trace-ang: 360deg; }
+}
+
 .hero-eyebrow {
   font-family: 'Montserrat', sans-serif;
   font-size: 10.5px;
@@ -481,9 +533,10 @@ a {
 
 .hero-name {
   font-family: 'Great Vibes', Georgia, serif;
-  font-size: clamp(46px, 6.4vw, 76px);
+  font-size: clamp(34px, 6.4vw, 76px);
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.18;
+  padding: 0.04em 0.14em 0.04em 0.06em;
   color: var(--emerald-900);
   margin-bottom: 10px;
 }
@@ -492,7 +545,7 @@ a {
 
 .hero-motto {
   font-style: italic;
-  font-size: clamp(18px, 2.2vw, 22px);
+  font-size: clamp(17px, 2.2vw, 22px);
   font-weight: 600;
   color: var(--gold-900);
   margin-bottom: 10px;
@@ -503,14 +556,17 @@ a {
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
+  line-height: 1.5;
   text-transform: uppercase;
+  text-wrap: balance;
   color: var(--emerald-800);
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .hero-scroll {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   text-decoration: none;
   font-family: 'Montserrat', sans-serif;
@@ -519,16 +575,16 @@ a {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--emerald-800);
-  padding: 9px 20px;
+  padding: 10px 22px;
   border-radius: 30px;
   background: rgba(19, 104, 76, 0.1);
   border: 1px solid rgba(19, 104, 76, 0.3);
-  transition: transform 0.22s ease, background 0.22s ease;
+  transition: background 0.22s ease, box-shadow 0.22s ease;
 }
 
 .hero-scroll:hover {
-  transform: translateY(2px);
   background: rgba(19, 104, 76, 0.18);
+  box-shadow: 0 6px 16px rgba(7, 51, 36, 0.14);
 }
 
 .arrow-down {
@@ -602,12 +658,18 @@ a {
 }
 
 .sec-title em {
-  display: block;
+  display: inline-block;
   font-family: 'Great Vibes', Georgia, serif;
   font-weight: 400;
   font-style: normal;
   font-size: 1.32em;
+  line-height: 1.2;
+  padding: 0.04em 0.18em;
   margin-top: 2px;
+}
+
+.sec-title > span {
+  display: block;
 }
 
 .gold-foil {
@@ -959,6 +1021,122 @@ a {
 }
 
 /* =========================================================
+ * GALERÍA: RECUERDOS DE MI PROMOCIÓN
+ * ========================================================= */
+.panel-inner.wide {
+  max-width: 1080px;
+}
+
+.gallery-intro {
+  max-width: 560px;
+  margin: -4px auto 30px;
+  font-style: italic;
+  font-size: 18.5px;
+  color: var(--muted);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  grid-auto-rows: auto;
+  gap: 20px;
+  text-align: left;
+}
+
+.g-item {
+  position: relative;
+  margin: 0;
+  transform-style: preserve-3d;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.g-item.g-tall {
+  grid-row: span 2;
+}
+
+/* Marco con el mismo borde dorado/esmeralda que recorre el rectángulo */
+.g-frame {
+  position: relative;
+  height: 100%;
+  padding: 3px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: conic-gradient(
+    from var(--trace-ang),
+    rgba(220, 176, 78, 0.35) 0deg,
+    #b38126 60deg,
+    #f7df99 95deg,
+    #fffaf0 105deg,
+    #dcb04e 125deg,
+    rgba(220, 176, 78, 0.35) 170deg,
+    rgba(19, 104, 76, 0.35) 190deg,
+    #13684c 240deg,
+    #1f8e69 275deg,
+    #dcb04e 300deg,
+    rgba(220, 176, 78, 0.35) 360deg
+  );
+  box-shadow: 0 18px 40px rgba(7, 51, 36, 0.16);
+  animation: traceBorder 7s linear infinite;
+}
+
+.g-item:nth-child(2) .g-frame { animation-delay: -2.3s; }
+.g-item:nth-child(3) .g-frame { animation-delay: -4.6s; }
+
+.g-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 17px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.9s ease;
+}
+
+.g-wide .g-frame img {
+  aspect-ratio: 3 / 2;
+}
+
+.g-tall .g-frame img {
+  position: absolute;
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  object-position: center 30%;
+}
+
+.g-tall .g-frame {
+  min-height: 420px;
+}
+
+.g-frame figcaption {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  padding: 38px 18px 14px;
+  border-radius: 0 0 17px 17px;
+  background: linear-gradient(180deg, transparent, rgba(4, 29, 20, 0.78));
+  font-family: 'Great Vibes', Georgia, serif;
+  font-size: 27px;
+  line-height: 1.15;
+  color: var(--gold-100);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .g-item:hover .g-frame img {
+    transform: scale(1.05);
+    filter: saturate(1.08);
+  }
+}
+
+/* =========================================================
  * RSVP Y DESPEDIDA
  * ========================================================= */
 .rsvp-form {
@@ -1188,26 +1366,36 @@ footer {
 
 @media (max-width: 820px) {
   .hero {
-    padding: 20px 18px 26px;
-    justify-content: space-between;
+    padding: 20px 16px 32px;
+    justify-content: center;
+    gap: 12px;
   }
   .hero-top-wrap {
-    margin-bottom: 6px;
+    margin-bottom: 2px;
   }
   .hero-content {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 10px;
   }
   .portrait-box {
-    width: min(86%, 340px);
-    height: clamp(320px, 50svh, 450px);
+    width: min(84%, 310px);
+    height: clamp(280px, 44svh, 400px);
   }
   .hero-caption {
     text-align: center;
-    padding: 16px 16px 14px;
+    padding: 20px 18px 22px;
+  }
+  .hero-name {
+    font-size: clamp(34px, 9.2vw, 56px);
+    padding: 0.04em 0.16em;
+  }
+  .hero-school {
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+    margin-bottom: 18px;
   }
   .panel {
-    padding: 46px 20px;
+    padding: 46px 18px;
   }
   .ticket {
     grid-template-columns: 1fr;
@@ -1224,5 +1412,121 @@ footer {
   .btn-stack .btn-outline {
     width: 100%;
     min-width: 0;
+  }
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .g-item.g-tall {
+    grid-row: auto;
+  }
+  .g-tall .g-frame {
+    min-height: 0;
+    aspect-ratio: 2 / 3;
+    max-height: 82svh;
+  }
+  .g-frame figcaption {
+    font-size: 23px;
+    padding: 30px 14px 11px;
+  }
+  .gallery-intro {
+    font-size: 17px;
+    margin-bottom: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cover-stage {
+    padding: 20px 12px;
+  }
+  .cover-promo {
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    margin-bottom: 10px;
+  }
+  .cover-cap {
+    width: 80px;
+    height: 58px;
+  }
+  .cover-sub {
+    font-size: 19px;
+  }
+  .cover-name {
+    font-size: clamp(32px, 9.4vw, 44px);
+    padding: 0.08em 0.24em;
+  }
+  .cover-date {
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    margin-bottom: 22px;
+  }
+  .seal-btn {
+    max-width: calc(100vw - 28px);
+    padding: 5px 18px 5px 5px;
+    gap: 11px;
+  }
+  .seal-coin {
+    width: 42px;
+    height: 42px;
+    font-size: 24px;
+  }
+  .seal-text {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+  }
+  .hero-top-tag {
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    padding: 6px 15px;
+  }
+  .hero-caption {
+    padding: 18px 14px 20px;
+    border-radius: 18px;
+  }
+  .hero-motto {
+    font-size: 16.5px;
+  }
+  .sec-title {
+    font-size: clamp(26px, 7.2vw, 34px);
+  }
+  .velvet-copy,
+  .velvet-quote,
+  .gratitude-list p {
+    font-size: 17px;
+  }
+  .cal-box {
+    padding: 14px 10px;
+  }
+  .countdown {
+    gap: 7px;
+  }
+  .cd {
+    padding: 10px 2px 8px;
+  }
+  .cd strong {
+    font-size: 28px;
+  }
+  .ticket-body {
+    padding: 22px 16px;
+  }
+  .t-time {
+    font-size: 28px;
+  }
+  .t-place {
+    font-size: 19px;
+  }
+  .rsvp-form {
+    padding: 20px 16px;
+  }
+  .gratitude-close {
+    font-size: 32px;
+  }
+  .farewell .sign {
+    font-size: 38px;
+  }
+  .quote-pill {
+    font-size: 11px;
+    padding: 11px 18px;
+    max-width: 100%;
   }
 }

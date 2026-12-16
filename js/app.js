@@ -77,6 +77,45 @@
   });
   $('agrClose').textContent = cfg.agradecimiento.cierre;
 
+  // Galería de recuerdos (sin lightbox y protegida contra descarga)
+  const gallerySection = $('recuerdos');
+  const gallery = $('gallery');
+  if (cfg.galeria && Array.isArray(cfg.galeria.fotos) && cfg.galeria.fotos.length) {
+    $('galEyebrow').textContent = cfg.galeria.etiqueta;
+    $('galTitle').textContent = cfg.galeria.titulo;
+    $('galTitleEm').textContent = cfg.galeria.tituloCursiva;
+    $('galIntro').textContent = cfg.galeria.intro;
+    gallery.innerHTML = '';
+    cfg.galeria.fotos.forEach((foto) => {
+      const fig = document.createElement('figure');
+      fig.className = `g-item ${foto.forma === 'alta' ? 'g-tall' : 'g-wide'}`;
+      fig.setAttribute('data-tilt', '');
+
+      const frame = document.createElement('div');
+      frame.className = 'g-frame';
+
+      const img = document.createElement('img');
+      img.src = foto.src;
+      img.alt = foto.alt || '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.draggable = false;
+      frame.appendChild(img);
+
+      if (foto.texto) {
+        const cap = document.createElement('figcaption');
+        cap.textContent = foto.texto;
+        frame.appendChild(cap);
+      }
+      fig.appendChild(frame);
+      gallery.appendChild(fig);
+    });
+    gallery.addEventListener('contextmenu', (e) => e.preventDefault());
+    gallery.addEventListener('dragstart', (e) => e.preventDefault());
+  } else if (gallerySection) {
+    gallerySection.hidden = true;
+  }
+
   // RSVP y Cierre
   $('rsvpEyebrow').textContent = cfg.rsvp.etiqueta;
   $('rsvpTitle').textContent = cfg.rsvp.titulo;
@@ -93,10 +132,14 @@
       footerCredit.textContent = cfg.footer.dedicatoria;
     }
     footerLink.textContent = cfg.footer.texto;
-    const isWeb = /^https?:$/i.test(window.location.protocol);
-    const liveUrl = isWeb ? `${window.location.origin}${window.location.pathname}` : (cfg.footer.urlPublica || '');
+    const isPublicWeb =
+      /^https?:$/i.test(window.location.protocol) &&
+      !/^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+    const liveUrl =
+      cfg.footer.urlPublica ||
+      (isPublicWeb ? `${window.location.origin}${window.location.pathname}` : '');
     const quoteMsg = liveUrl ? `${cfg.footer.mensaje} ${liveUrl}` : cfg.footer.mensaje;
-    footerLink.href = `https://wa.me/${cfg.footer.whatsappNumero}?text=${encodeURIComponent(quoteMsg)}`;
+    footerLink.href = `https://api.whatsapp.com/send?phone=${cfg.footer.whatsappNumero}&text=${encodeURIComponent(quoteMsg)}`;
   }
 
   /* =========================================================
@@ -616,8 +659,23 @@
     if (!hasGSAP) return;
     const gsap = window.gsap;
 
-    gsap.from('#portraitStage', { y: 30, scale: 0.94, opacity: 0, duration: 1.05, ease: 'power3.out' });
-    gsap.from('.hero-stagger', { y: 20, opacity: 0, duration: 0.75, stagger: 0.08, ease: 'power3.out', delay: 0.15 });
+    gsap.from('#portraitStage', {
+      y: 30,
+      scale: 0.94,
+      opacity: 0,
+      duration: 1.05,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+    });
+    gsap.from('.hero-stagger', {
+      y: 18,
+      opacity: 0,
+      duration: 0.72,
+      stagger: 0.08,
+      ease: 'power3.out',
+      delay: 0.15,
+      clearProps: 'transform,opacity',
+    });
 
     if (hasScrollTrigger) {
       document.querySelectorAll('.anim-card').forEach((card) => {
@@ -626,9 +684,22 @@
           opacity: 0,
           duration: 0.85,
           ease: 'power3.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: { trigger: card, start: 'top 86%', once: true },
         });
       });
+      if (gallery && gallery.children.length) {
+        gsap.from('.g-item', {
+          y: 44,
+          scale: 0.95,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.16,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: gallery, start: 'top 85%', once: true },
+        });
+      }
       window.ScrollTrigger.refresh();
     }
     initTilt();
@@ -730,7 +801,7 @@
       : `Hola ${cfg.nombreCorto}, soy ${name}. Muchas gracias por invitarme a tu Acto de Graduación 🎓, lamentablemente no podré asistir. ¡Te deseo el mayor de los éxitos en esta nueva etapa!`;
 
     window.open(
-      `https://wa.me/${cfg.rsvp.whatsappNumero}?text=${encodeURIComponent(text)}`,
+      `https://api.whatsapp.com/send?phone=${cfg.rsvp.whatsappNumero}&text=${encodeURIComponent(text)}`,
       '_blank',
       'noopener,noreferrer'
     );

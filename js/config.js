@@ -71,12 +71,26 @@ window.GRADUACION_CONFIG = {
     titulo: 'Palabras de',
     tituloCursiva: 'Agradecimiento',
     parrafos: [
-      'Gracias a Dios que nos ha dado un tesoro muy valioso… nuestros padres, abuelitos, tíos, hermanos y amigos.',
-      'Gracias a nuestros padres, quienes sin escatimar esfuerzo alguno sacrificaron gran parte de su vida para educarnos.',
-      'Gracias a nuestros maestros, por una vida de sacrificios y amor, al servicio de la enseñanza.',
-      'Gracias a todas las personas que de alguna manera contribuyeron a nuestros logros.',
+      'Gracias a Dios, que me ha dado un tesoro muy valioso… mis padres, abuelitos, tíos, hermanos y amigos.',
+      'Gracias a mis padres, que sin escatimar esfuerzo alguno sacrificaron gran parte de su vida para educarme.',
+      'Gracias a mis maestros, por una vida de sacrificio y amor al servicio de la enseñanza.',
+      'Gracias a todas las personas que de alguna manera contribuyeron a que hoy pueda cumplir este logro.',
     ],
-    cierre: '¡Gracias y que Dios los bendiga!',
+    cierre: '¡Gracias de corazón y que Dios los bendiga!',
+  },
+
+  // --- GALERÍA DE RECUERDOS (FOTOS PROTEGIDAS, SIN VENTANA EMERGENTE) ---
+  // forma: 'alta' (vertical) o 'ancha' (horizontal)
+  galeria: {
+    etiqueta: 'SIEMPRE UNIDOS',
+    titulo: 'Recuerdos de',
+    tituloCursiva: 'mi Promoción',
+    intro: 'Momentos que guardaré siempre en el corazón junto a quienes caminaron conmigo hasta esta meta.',
+    fotos: [
+      { src: 'img/recuerdo-1.jpg', forma: 'alta', texto: 'Juntas hasta el final', alt: 'Mareni con su amiga de promoción' },
+      { src: 'img/recuerdo-2.jpg', forma: 'ancha', texto: 'Amistades que se quedan', alt: 'Mareni con sus compañeras' },
+      { src: 'img/recuerdo-3.jpg', forma: 'ancha', texto: 'Promoción SUHANI 2026', alt: 'Mareni con sus compañeras de la Promoción SUHANI 2026' },
+    ],
   },
 
   // --- CONFIRMACIÓN DE ASISTENCIA (WHATSAPP) ---
@@ -105,6 +119,7 @@ window.GRADUACION_CONFIG = {
     texto: '✨ ¿Te gustó esta invitación? Cotiza aquí',
     whatsappNumero: '59178063455',
     urlPublica: 'https://four-one-2005.github.io/graduacion-mareni/',
-    mensaje: '¡Hola! ✨ Me gustó esta invitación digital de graduación y quisiera cotizar una para mi evento:',
+    mensaje:
+      '¡Hola! ✨ Vi la invitación digital de "Acto de Graduación · Mareni Oliva Perez" 🎓 y me encantó. Me gustaría cotizar una parecida para mi evento. Referencia:',
   },
 };
