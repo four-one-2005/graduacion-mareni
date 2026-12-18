@@ -65,6 +65,18 @@ window.GRADUACION_CONFIG = {
     linkMaps: 'https://maps.app.goo.gl/8HmTycFxp3iFZpez9',
   },
 
+  // --- CENA DE CELEBRACIÓN (DESPUÉS DEL ACTO) ---
+  cena: {
+    etiqueta: 'DESPUÉS DEL ACTO',
+    titulo: 'Cena de Celebración',
+    descripcion: 'Al concluir el acto, te invito a compartir una cena especial para seguir celebrando juntos.',
+    hora: '20:00',
+    horaSufijo: 'P.M.',
+    lugar: 'En la casa de mi abuelita Eira',
+    referencia: '',
+    linkMaps: '',
+  },
+
   // --- AGRADECIMIENTO (DEL FOLLETO OFICIAL) ---
   agradecimiento: {
     etiqueta: 'CON PROFUNDA GRATITUD',
@@ -120,6 +132,6 @@ window.GRADUACION_CONFIG = {
     whatsappNumero: '59178063455',
     urlPublica: 'https://four-one-2005.github.io/graduacion-mareni/',
     mensaje:
-      '¡Hola! ✨ Vi la invitación digital de "Acto de Graduación · Mareni Oliva Perez" 🎓 y me encantó. Me gustaría cotizar una parecida para mi evento. Referencia:',
+      '¡Hola! ✨ Vi la invitación digital de "Acto de Graduación" 🎓 y me encantó. Me gustaría cotizar una parecida para mi evento. Referencia:',
   },
 };

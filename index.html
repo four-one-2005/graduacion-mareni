@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css?v=11">
+  <link rel="stylesheet" href="css/estilos.css?v=16">
 </head>
 <body class="sealed">
   <!-- Íconos vectoriales minimalistas (sin flores dibujadas) -->
@@ -60,6 +60,10 @@
       <symbol id="icon-clock" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
         <path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="icon-dinner" viewBox="0 0 24 24">
+        <path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v5M10 3v7a3 3 0 0 1-3 3M16 3v18M16 3c2.4 0 4 2.2 4 5.5S18.4 13 16 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
       </symbol>
 
       <symbol id="icon-wa" viewBox="0 0 24 24">
@@ -191,6 +195,32 @@
             <span>Guardar en mi calendario</span>
           </a>
         </div>
+
+        <!-- Cena de celebración después del acto -->
+        <div class="dinner-wrap" id="cenaWrap">
+          <div class="gold-rule dark" aria-hidden="true"><span>✦</span></div>
+          <div class="dinner-card" data-tilt>
+            <div class="dinner-badge" aria-hidden="true">
+              <svg><use href="#icon-dinner"/></svg>
+            </div>
+            <p class="dinner-eyebrow" id="cenaEyebrow">DESPUÉS DEL ACTO</p>
+            <h3 class="dinner-title gold-foil" id="cenaTitle">Cena de Celebración</h3>
+            <p class="dinner-desc" id="cenaDesc"></p>
+            <p class="dinner-time" id="cenaTimeWrap">
+              <svg aria-hidden="true"><use href="#icon-clock"/></svg>
+              <span id="cenaHora">20:00</span> <small id="cenaHoraSufijo">P.M.</small>
+            </p>
+            <p class="dinner-place" id="cenaPlace">
+              <svg aria-hidden="true"><use href="#icon-pin"/></svg>
+              <span id="cenaPlaceText">En la casa de mi abuelita Eira</span>
+            </p>
+            <p class="dinner-ref" id="cenaRef" hidden></p>
+            <a class="btn-outline dinner-maps" id="cenaMapsBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              <svg aria-hidden="true"><use href="#icon-pin"/></svg>
+              <span>Ver ubicación de la cena</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -275,7 +305,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <script src="js/config.js?v=11"></script>
-  <script src="js/app.js?v=11"></script>
+  <script src="js/config.js?v=16"></script>
+  <script src="js/app.js?v=16"></script>
 </body>
 </html>

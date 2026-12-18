@@ -64,6 +64,39 @@
   $('tSubLugar').textContent = cfg.evento.subLugar;
   $('mapsBtn').href = cfg.evento.linkMaps;
 
+  // Cena de celebración después del acto
+  const cenaWrap = $('cenaWrap');
+  if (cfg.cena && cfg.cena.lugar) {
+    $('cenaEyebrow').textContent = cfg.cena.etiqueta || 'DESPUÉS DEL ACTO';
+    $('cenaTitle').textContent = cfg.cena.titulo || 'Cena de Celebración';
+    $('cenaDesc').textContent = cfg.cena.descripcion || '';
+    const cenaTimeWrap = $('cenaTimeWrap');
+    if (cfg.cena.hora) {
+      $('cenaHora').textContent = cfg.cena.hora;
+      $('cenaHoraSufijo').textContent = cfg.cena.horaSufijo || '';
+      if (cenaTimeWrap) cenaTimeWrap.hidden = false;
+    } else if (cenaTimeWrap) {
+      cenaTimeWrap.hidden = true;
+    }
+    $('cenaPlaceText').textContent = cfg.cena.lugar;
+    const cenaRef = $('cenaRef');
+    if (cfg.cena.referencia) {
+      cenaRef.textContent = cfg.cena.referencia;
+      cenaRef.hidden = false;
+    } else {
+      cenaRef.hidden = true;
+    }
+    const cenaMapsBtn = $('cenaMapsBtn');
+    if (cfg.cena.linkMaps) {
+      cenaMapsBtn.href = cfg.cena.linkMaps;
+      cenaMapsBtn.hidden = false;
+    } else {
+      cenaMapsBtn.hidden = true;
+    }
+  } else if (cenaWrap) {
+    cenaWrap.hidden = true;
+  }
+
   // Agradecimiento
   $('agrEyebrow').textContent = cfg.agradecimiento.etiqueta;
   $('agrTitle').textContent = cfg.agradecimiento.titulo;
@@ -363,13 +396,16 @@
   function emitClickBurst(x, y, intensity) {
     if (!sCtx || document.body.classList.contains('paused')) return;
     const isBig = intensity && intensity > 20;
-    const roseCount = isBig ? 12 : 5;
-    const petalCount = isBig ? 18 : 8;
-    const dustCount = isBig ? 14 : 6;
+    const isMobile = window.innerWidth <= 640;
+    const roseCount = isBig ? (isMobile ? 8 : 12) : (isMobile ? 3 : 5);
+    const petalCount = isBig ? (isMobile ? 12 : 18) : (isMobile ? 5 : 8);
+    const dustCount = isBig ? (isMobile ? 10 : 14) : (isMobile ? 4 : 6);
+    const sizeScale = !isBig && isMobile ? 0.68 : 1;
+    const extraDecay = !isBig && isMobile ? 0.006 : 0;
 
     rings.push(
-      { x, y, radius: 6, maxRadius: isBig ? 110 : 58, alpha: 0.72, width: 1.8, color: '#fff8e2' },
-      { x, y, radius: 3, maxRadius: isBig ? 74 : 38, alpha: 0.55, width: 1.2, color: '#e2b450' }
+      { x, y, radius: 5, maxRadius: isBig ? 110 : (isMobile ? 38 : 58), alpha: isMobile && !isBig ? 0.52 : 0.72, width: 1.6, color: '#fff8e2' },
+      { x, y, radius: 3, maxRadius: isBig ? 74 : (isMobile ? 25 : 38), alpha: isMobile && !isBig ? 0.4 : 0.55, width: 1.1, color: '#e2b450' }
     );
 
     // Rosas blancas brotando suavemente
@@ -382,7 +418,7 @@
         y,
         vx: Math.cos(ang) * spd,
         vy: Math.sin(ang) * spd - (isBig ? 1.5 : 0.9),
-        size: (isBig ? 34 : 26) + Math.random() * 14,
+        size: ((isBig ? 34 : 26) + Math.random() * 14) * sizeScale,
         scale: 0.2,
         targetScale: 1,
         rot: Math.random() * Math.PI * 2,
@@ -391,8 +427,8 @@
         gravity: 0.042,
         sway: Math.random() * 6.28,
         age: 0,
-        alpha: 1,
-        decay: 0.011 + Math.random() * 0.007,
+        alpha: 0.95,
+        decay: 0.011 + extraDecay + Math.random() * 0.007,
       });
     }
 
@@ -406,7 +442,7 @@
         y,
         vx: Math.cos(ang) * spd,
         vy: Math.sin(ang) * spd - 0.8,
-        size: 16 + Math.random() * 12,
+        size: (16 + Math.random() * 12) * sizeScale,
         scale: 0.4,
         targetScale: 1,
         rot: Math.random() * Math.PI * 2,
@@ -415,8 +451,8 @@
         gravity: 0.055,
         sway: Math.random() * 6.28,
         age: 0,
-        alpha: 0.95,
-        decay: 0.012 + Math.random() * 0.008,
+        alpha: 0.9,
+        decay: 0.012 + extraDecay + Math.random() * 0.008,
       });
     }
 
@@ -449,10 +485,47 @@
     }
   }
 
+  // Solo lanzar rosas en toques/clics reales, NUNCA al deslizar (scroll) en celular
+  let tapStart = null;
   document.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('input,select')) return;
+    if (e.target.closest('input,select')) {
+      tapStart = null;
+      return;
+    }
+    tapStart = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      scrollY: window.scrollY,
+      time: Date.now(),
+      moved: false,
+    };
+  }, { passive: true });
+
+  document.addEventListener('pointermove', (e) => {
+    if (!tapStart || e.pointerId !== tapStart.id) return;
+    if (Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) > 8) {
+      tapStart.moved = true;
+    }
+  }, { passive: true });
+
+  document.addEventListener('pointercancel', () => {
+    tapStart = null;
+  }, { passive: true });
+
+  window.addEventListener('scroll', () => {
+    if (tapStart) tapStart.moved = true;
+  }, { passive: true });
+
+  document.addEventListener('pointerup', (e) => {
+    if (!tapStart || e.pointerId !== tapStart.id) return;
+    const d = tapStart;
+    tapStart = null;
+    if (d.moved) return;
+    if (Math.abs(window.scrollY - d.scrollY) > 4) return;
+    if (Date.now() - d.time > 320) return;
     emitClickBurst(e.clientX, e.clientY, 16);
-  });
+  }, { passive: true });
 
   function launchGalaConfetti() {
     if (document.body.classList.contains('paused')) return;
